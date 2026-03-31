@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Derby Place & Lounge — Menu</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@300;400;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root {
+    --bg: #0c0b09;
+    --card: #161410;
+    --surface: #1e1c17;
+    --border: #2c2820;
+    --accent: #f0c040;
+    --accent2: #e04822;
+    --accent3: #5de0a0;
+    --text: #f0ece0;
+    --muted: #7a7060;
+    --dim: #4a4438;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'Plus Jakarta Sans', sans-serif; }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 64px 20px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(240,192,64,.14) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    font-size: 10px; font-weight: 700; letter-spacing: 6px; text-transform: uppercase;
+    color: var(--accent); border: 1px solid rgba(240,192,64,.3);
+    padding: 6px 18px; border-radius: 100px; margin-bottom: 20px;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 13vw, 110px);
+    line-height: 0.88;
+    letter-spacing: 2px;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .hero-title .amp { color: var(--accent2); }
+  .hero-title .sub {
+    display: block; font-size: clamp(32px, 7vw, 64px);
+    color: var(--accent); letter-spacing: 6px;
+  }
+  .hero-tagline {
+    font-family: 'Caveat', cursive;
+    font-size: 20px; color: var(--muted); margin-top: 14px;
+  }
+  .hero-rule {
+    width: 60px; height: 3px;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    margin: 24px auto; border-radius: 2px;
+  }
+
+  /* ── NAV ── */
+  .nav-outer {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(12,11,9,.96); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav {
+    display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none;
+    padding: 10px 16px; max-width: 900px; margin: 0 auto;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    flex-shrink: 0; padding: 8px 18px; border-radius: 100px;
+    border: 1.5px solid var(--border); background: transparent;
+    color: var(--muted); font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 12px; font-weight: 700; letter-spacing: .5px;
+    text-transform: uppercase; cursor: pointer; transition: all .2s;
+    white-space: nowrap;
+  }
+  .nav-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .nav-btn.active { background: var(--accent); border-color: var(--accent); color: #0c0b09; }
+
+  /* ── SECTIONS ── */
+  .section { padding: 48px 16px 16px; max-width: 900px; margin: 0 auto; }
+  .section-header { margin-bottom: 28px; }
+  .section-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 5px;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(38px, 7vw, 58px); letter-spacing: 1px;
+    color: var(--text); line-height: 1;
+  }
+  .section-icon { font-size: 28px; margin-right: 10px; }
+
+  /* ── GRID ── */
+  .items-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+  }
+  .item-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 16px 18px;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 12px; transition: border-color .2s, transform .15s;
+    cursor: default;
+  }
+  .item-card:hover { border-color: var(--dim); transform: translateY(-1px); }
+  .item-name {
+    font-size: 13.5px; font-weight: 600; color: var(--text);
+    line-height: 1.35; flex: 1;
+  }
+  .item-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px; letter-spacing: .5px;
+    color: var(--accent); white-space: nowrap; flex-shrink: 0;
+  }
+  .item-price .currency {
+    font-size: 13px; vertical-align: super; margin-right: 1px;
+    font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700;
+  }
+
+  /* Sub-category pill */
+  .sub-cat {
+    grid-column: 1 / -1; margin-top: 16px; margin-bottom: 4px;
+  }
+  .sub-cat-label {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 10px; font-weight: 700; letter-spacing: 4px;
+    text-transform: uppercase; color: var(--muted);
+    border-bottom: 1px solid var(--border); padding-bottom: 6px; width: 100%;
+  }
+  .sub-cat-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent2); flex-shrink: 0; }
+
+  /* ── QR SECTION ── */
+  .qr-section {
+    max-width: 900px; margin: 48px auto 0; padding: 0 16px 80px;
+  }
+  .qr-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 20px; padding: 36px 32px; text-align: center;
+  }
+  .qr-title {
+    font-family: 'Bebas Neue', sans-serif; font-size: 36px; color: var(--text);
+    letter-spacing: 1px; margin-bottom: 6px;
+  }
+  .qr-sub { font-size: 13px; color: var(--muted); margin-bottom: 28px; }
+  .qr-input-row {
+    display: flex; gap: 10px; max-width: 540px; margin: 0 auto 24px;
+  }
+  #qr-url {
+    flex: 1; background: var(--card); border: 1.5px solid var(--border);
+    border-radius: 10px; padding: 12px 16px; color: var(--text);
+    font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px;
+    outline: none; transition: border-color .2s;
+  }
+  #qr-url:focus { border-color: var(--accent); }
+  #qr-url::placeholder { color: var(--dim); }
+  .btn-gen {
+    background: var(--accent); color: #0c0b09;
+    border: none; border-radius: 10px; padding: 12px 22px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px; font-weight: 800; cursor: pointer;
+    letter-spacing: .5px; white-space: nowrap; transition: opacity .2s;
+  }
+  .btn-gen:hover { opacity: .85; }
+  #qr-box {
+    display: flex; justify-content: center; margin: 0 auto 20px;
+    min-height: 180px; align-items: center;
+  }
+  #qr-box canvas, #qr-box img { border-radius: 12px; }
+  .qr-hint {
+    font-size: 12px; color: var(--muted);
+    max-width: 400px; margin: 0 auto;
+  }
+  .btn-dl {
+    display: inline-block; margin-top: 14px;
+    background: transparent; border: 1.5px solid var(--border);
+    border-radius: 10px; padding: 10px 22px;
+    color: var(--muted); font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px; font-weight: 700; cursor: pointer; transition: all .2s;
+  }
+  .btn-dl:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── FOOTER ── */
+  .footer {
+    border-top: 1px solid var(--border);
+    padding: 28px 16px; text-align: center;
+    font-size: 12px; color: var(--dim);
+  }
+  .footer span { color: var(--accent); font-weight: 700; }
+
+  /* Decorative stripe */
+  .stripe {
+    height: 4px; width: 100%;
+    background: linear-gradient(90deg, var(--accent2) 0%, var(--accent) 50%, var(--accent3) 100%);
+  }
+
+  @media (max-width: 480px) {
+    .items-grid { grid-template-columns: 1fr; }
+    .hero-title { font-size: 56px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stripe"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Est. Karatina · Full Menu</div>
+  <h1 class="hero-title">
+    Derby Place <span class="amp">&amp;</span>
+    <span class="sub">Lounge</span>
+  </h1>
+  <p class="hero-tagline">Good food. Great drinks. Unforgettable nights.</p>
+  <div class="hero-rule"></div>
+</section>
+
+<!-- STICKY NAV -->
+<nav class="nav-outer">
+  <div class="nav" id="nav-bar"></div>
+</nav>
+
+<!-- MENU CONTENT -->
+<main id="menu-content"></main>
+
+<!-- QR GENERATOR -->
+<section class="qr-section">
+  <div class="qr-card">
+    <div class="qr-title">🍽 Generate Your QR Code</div>
+    <p class="qr-sub">Paste the URL where this menu is hosted, generate a QR code, and print it on your tables.</p>
+    <div class="qr-input-row">
+      <input type="text" id="qr-url" placeholder="https://your-menu-link.com" value="">
+      <button class="btn-gen" onclick="generateQR()">Generate</button>
+    </div>
+    <div id="qr-box"><p style="color:var(--dim);font-size:13px;">Enter your menu URL above ↑</p></div>
+    <button class="btn-dl" id="dl-btn" onclick="downloadQR()" style="display:none">⬇ Download QR Code</button>
+    <p class="qr-hint">Tip: Host this HTML file on any static hosting (Netlify, GitHub Pages, Cloudflare Pages) to get a permanent URL.</p>
+  </div>
+</section>
+
+<footer class="footer">
+  <span>Derby Place &amp; Lounge</span> · Karatina · All prices in KES · Menu subject to availability
+</footer>
+
+<script>
+const MENU = {
+  "🥃 Whisky & Scotch": {
+    items: [
+      ["Grants 1L", 4500], ["Grants 750ml", 3500],
+      ["Red Label 1L", 4000], ["Red Label 750ml", 3200], ["Red Label 375ml", 1700],
+      ["Double Black 1L", 9800], ["Black Label 1L", 7000], ["Black Label 750ml", 5800], ["Black Label 350ml", 3000], ["Black Label 250ml", 1900],
+      ["Johnnie Walker Gold Reserve 750ml", 9000], ["Johnnie Walker 18yrs", 18000], ["Johnnie Walker Blonde 750ml", 3800],
+      ["Glenlivet 750ml", 7800], ["Glenlivet 12yrs 750ml", 11000],
+      ["Glenfiddich 12yrs 700ml", 8700], ["Glenfiddich 15yrs 700ml", 17000], ["Glenfiddich 18yrs", 18000],
+      ["Chivas 12yrs 750ml", 6500], ["Chivas 12yrs 1L", 8000], ["Chivas 18yrs 1L", 15000], ["Chivas 18yrs 750ml", 12500],
+      ["Singleton 12yrs 700ml", 9200], ["Singleton 15yrs 700ml", 11500], ["Singleton 18yrs 700ml", 18000],
+      ["Jack Daniels Honey 1L", 7000], ["Jack Daniels Sour Mash 1L", 7000], ["Jack Daniels Sour Mash 700ml", 5800], ["Jack Daniels 350ml", 3000], ["Jack Daniels Fire 750ml", 7000], ["Jack Daniels Fire 1L", 8000],
+      ["Jameson Black Barrel 750ml", 7500], ["Jameson Irish 750ml", 4800], ["Jameson Irish 375ml", 2400], ["Jameson 1L", 6500],
+      ["Famous Grouse 1L", 4200], ["Famous Grouse 750ml", 3700],
+      ["Vat 69 750ml", 2600], ["Vat 69 375ml", 1400],
+      ["Black & White 750ml", 2100], ["Black & White 375ml", 1100],
+      ["Ballentines 1L", 5800], ["Ballentines 750ml", 4500], ["Ballentines 375ml", 2000], ["Ballentines", 4700],
+      ["Hunters Choice 750ml", 1800], ["Hunters Choice 350ml", 1000],
+      ["J&B 750ml", 2700], ["J&B 375ml", 1500],
+      ["Bond 7 750ml", 2500], ["Bond 7 350ml", 1200],
+      ["Jagermeister 1L", 6000], ["Jagermeister 700ml", 5000],
+      ["Jim Beam 1L", 6000], ["Bulleit 700ml", 7200],
+      ["Viceroy 10yrs 750ml", 5300], ["Viceroy 5yrs 750ml", 2500], ["Viceroy 5yrs 375ml", 1200], ["Viceroy 5yrs 250ml", 800],
+      ["Gentlemans Jack 700ml", 9500],
+      ["William Lawsons 750ml", 2600], ["Richot 750ml", 2500], ["Richots 350ml", 1200],
+      ["Best Whisky 750ml", 2000], ["Monkey Shoulders 700ml", 7000],
+      ["Bains 750ml", 4700], ["John Barr Black 750ml", 4000], ["John Barr Black 1L", 4500], ["John Barr Red 750ml", 3500],
+    ]
+  },
+  "🥃 Whisky Tots": {
+    items: [
+      ["Singleton 12yrs Tot", 350], ["Black Label Tot", 250], ["Red Label Tot", 200],
+      ["Jameson Irish Tot", 200], ["Jack Daniels Tot", 250], ["Double Black Tot", 400],
+      ["Viceroy Tot", 150], ["Vat 69 Tot", 150], ["Famous Grouse Tot", 150],
+      ["Malfy Gin Tot", 300], ["Southern Comfort Tot", 200],
+    ]
+  },
+  "🍸 Cognac & Brandy": {
+    items: [
+      ["Hennessy VS Cognac", 10200], ["Hennessy VS 1L", 14500], ["Hennessy VSOP 1L", 17500], ["Hennessy VSOP 700ml", 15000], ["Hennessy XO", 26000],
+      ["Martell VS 700ml", 9000], ["Martell VS 1L", 15000], ["Martell VSOP 700ml", 15500], ["Martell VSOP 1L", 23500],
+      ["Martel Blue Swift 750ml", 17000],
+      ["Remy Martin VSOP 700ml", 11000], ["Remy Martin VSOP 1L", 14000],
+      ["Courvoisier VS 1L", 10500], ["St Remy VSOP 700ml", 5000],
+      ["Hennessy Tots", 500], ["Martell VS Tot", 400], ["Martel Tots", 700],
+    ]
+  },
+  "🍹 Gin": {
+    items: [
+      ["Hendricks 1L", 12500], ["Hendricks 700ml", 9800],
+      ["Tanqueray London Dry 1L", 5500], ["Tanqueray Rangpur Lime 750ml", 4500],
+      ["Tanqueray Royale 750ml", 4500], ["Tanqueray Dry Gin 750ml", 4200],
+      ["Tanqueray No.10 1L", 9000], ["Tanqueray No.10 750ml", 7500],
+      ["Tanqueray Sevilla 700ml", 4500], ["Tanqueray Sevilla 1L", 6000],
+      ["Beefeater Clear 750ml", 4500], ["Bombay Sapphire", 4200],
+      ["Gordons Clear 750ml", 3500], ["Gordons Clear 1L", 4500],
+      ["Gordons Pink 700ml", 3500], ["Gordons Pink 1L", 4500],
+      ["Malfy Gin 750ml", 7500], ["Botanist Dry Gin 700ml", 8500],
+      ["Gilbeys 750ml", 2500], ["Gilbeys 350ml", 1200],
+      ["Best Gin 750ml", 1800], ["Caribia Gin", 1800],
+      ["58 Gin 750ml", 2600], ["58 Orange Spiced Gin 750ml", 2600], ["58 Classic Gin 350ml", 1100], ["58 Orange Spiced Gin 350ml", 1100],
+      ["K O Classic Gin 750ml", 3800], ["K O Clear 750ml", 3800],
+      ["Gordons Dry Gin 350ml", 1500],
+      ["Gordons Gin Tot", 200], ["Gilbeys Gin Tot", 150], ["Bombay Sapphire Tots", 300],
+    ]
+  },
+  "🥂 Vodka & Tequila": {
+    items: [
+      ["Ciroc Vodka 750ml", 8500], ["Ciroc Vodka Pineapple", 8500],
+      ["Absolute Vodka 750ml", 4500], ["Smirnoff 750ml", 2500], ["Smirnoff 375ml", 1200], ["Smirnoff 250ml", 600],
+      ["Smirnoff Spicy Tamarind 750ml", 3000],
+      ["Smirnoff Vodka Tot", 150], ["Kenya Cane Tot", 150],
+      ["Jose Cuervo Silver 1L", 5000], ["Jose Cuervo Gold 750ml", 4000], ["Jose Cuervo Gold 1L", 6000],
+      ["Jose Cuervo Silver 700ml", 4600], ["Jose Cuervo Clear 750ml", 4600], ["Jose Cuervo Silver Tot", 200],
+      ["Don Julio Bianco 750ml", 13000], ["Don Julio Reposado 750ml", 14000],
+      ["Casamigos Blanco 750ml", 12000], ["Casamigos Reposado 750ml", 11000], ["Casamigos Anejo 750ml", 13500],
+      ["Casamigos Reposado Tots", 450], ["Casamigo Blanco Tots", 450], ["Casamigo Anejo Tots", 450],
+      ["Camino Clear 750ml", 4500], ["Camino Gold", 4500],
+      ["Camino Clear Tot", 200], ["Camino Gold Tot", 200], ["Olmeca Tot", 200],
+      ["Kenya Cane Smooth 750ml", 1800], ["Kenya Cane Lemon & Ginger 700ml", 1800], ["Kenya Cane Pineapple 750ml", 1800], ["Kenya Cane Citrus 750ml", 1800],
+      ["Tequila Rose", 3500], ["Tequila Rose Tots", 250],
+    ]
+  },
+  "🍾 Rum & Liqueurs": {
+    items: [
+      ["Captain Morgan Gold 750ml", 2000], ["Captain Morgan Spiced 750ml", 3200],
+      ["Bacardi Gold 750ml", 3800], ["Bacardi White Rum 750ml", 3800], ["Bacardi White Tot", 250],
+      ["Malibu 700ml", 3800], ["Malibu 1L", 3800],
+      ["Baileys Cream 375ml", 2500], ["Baileys Cream 750ml", 4000], ["Baileys Cream 1L", 5000], ["Baileys Cream Tot", 200],
+      ["Amarula Cream 375ml", 2500], ["Amarula Cream 750ml", 4000], ["Amarula Cream 1L", 5000],
+      ["Sheridans 1L", 8000], ["Sheridans Tot", 250],
+      ["Southern Comfort 1L", 4500], ["Southern Comfort 700ml", 4200],
+      ["Jagermeister Tot", 250], ["Cointreau 700ml", 5500],
+      ["Drambuie", 0], ["Blue Curacao 750ml", 0], ["Bols Amsterdam 700ml", 3100],
+      ["Grenadine Syrup", 700], ["Angostura", 300], ["Strawberry Lips", 4000],
+    ]
+  },
+  "🍷 Wine & Champagne": {
+    items: [
+      // Sparkling & Champagne
+      ["Moet White", 12500], ["Bellaire Rose", 8000], ["Belaire Gold Fantome", 8000], ["Piper", 3700],
+      ["Martini Prosecco Sparkling 750ml", 4000], ["Van Brut Sparkling 750ml", 2500],
+      ["Fragolino Red", 2800], ["Fragolino White", 2800],
+      // Red Wine
+      ["Drostdy Hof Claret 5L", 8100], ["Drostdy Hof Red 750ml", 1800], ["Drostdy Hof Sweet Red", 1800],
+      ["4th Street Red 750ml", 1700], ["4th Street Red 5L", 7100],
+      ["Four Cousins Red 750ml", 1800], ["Four Cousins Red 5L", 8100],
+      ["Cellar Cask Red 750ml", 2000], ["Cellar Cask Red 5L", 7700],
+      ["Casabuena Red 1L", 1500], ["Caprice Red 1L", 1700],
+      ["Versus Sweet Red 750ml", 1500], ["Robertson Winery Red 750ml", 2500],
+      ["Nederburg Cabernet 750ml", 3800], ["Nederburg Shiraz 750ml", 3800],
+      ["Durbanhills Cabernet 750ml", 2700], ["Rosso Nobile Chocolate", 3000], ["Rosso Nobile Vanilla", 3000],
+      ["Asconi", 3000], ["Chamdor Red 750ml", 1400],
+      ["Jacobs Creek Shiraz", 2500], ["Mucho Mas Red 750ml", 3800],
+      ["Black Bird Sweet Red", 2000], ["Olenaishu Sweet Red 750ml", 2000], ["Olepasu Sweet Red 750ml", 1800],
+      ["Olepasu Chocolate", 2200], ["Alpaca Cabernet Sauvignon 750ml", 2100], ["Alpaca Merlot 750ml", 2100],
+      ["VAN African Java Pinotage 750ml", 2500], ["VAN Cabernet Sauvignon 750ml", 2500],
+      ["Castillo De Ferrer Red 750ml", 1800], ["Vino De Misa Sweet Red 750ml", 3000],
+      ["7 Hills Natural Sweet Red 750ml", 1800], ["Elixio Malbec 750ml", 2300],
+      ["Frontera Red 750ml", 2000], ["John Barr Red 750ml", 3500],
+      // White Wine
+      ["Drostdy Hof White 750ml", 1800], ["Drostdy Hof White 5L", 8100], ["Drostdy Hof Sweet White", 1800],
+      ["4th Street White 750ml", 1700], ["4th Street White 5L", 6700],
+      ["Four Cousins White 750ml", 1800], ["Four Cousins White 5L", 8100],
+      ["Cellar Cask White 750ml", 2000], ["Cellar Cask White 5L", 6700],
+      ["Casabuena White 1L", 1500], ["Caprice White 1L", 1700],
+      ["Versus Sweet White 750ml", 1500], ["Robertson Winery White 750ml", 2500],
+      ["Nederburg Chardonnay", 3200], ["Durbanhills Chardonnay 750ml", 3000],
+      ["Chamdor White 750ml", 1400], ["J.C Le Roux Le Domaine 750ml", 2500],
+      ["J.C Le Roux Fleveretto 750ml", 2500], ["Namaqua White 750ml", 1800], ["St Anna 750ml", 1500],
+      ["Martini Bianco 750ml", 3000], ["Martini Rosso 750ml", 3000], ["Martini Rosso Tot", 200],
+      ["Jacobs Creek Chardonnay", 2500], ["Alpaca Chardonnay 750ml", 2000], ["Alpaca Sauvignon Blanc 750ml", 2100],
+      ["VAN Chenin Blanc 750ml", 2400], ["Castillo De Ferrer Sweet White 750ml", 1800],
+      ["Frontera White 750ml", 2000], ["Cantina Zaccagnini", 4000],
+      ["Nederburg Rose 750ml", 2500], ["4th Street Rose", 1700], ["Four Cousins Marula 500ml", 2500],
+      ["Four Cousins Strawberry 500ml", 2500], ["Four Cousin Sweet Rose", 1700],
+      ["7 Hills Natural Sweet White 750ml", 1800],
+      // Wine Glasses
+      ["4th Street Red Wine Glass", 250], ["Four Cousins White Wine Glass", 250],
+      ["Drostdy Hof Red Wine Glass", 250], ["Drostdy Hof White Wine Glass", 250],
+      ["Cellar Cask Red Wine Glass", 250], ["Cellar Cask White Wine Glass", 250],
+      ["Four Cousins Red Glass", 250],
+    ]
+  },
+  "🍺 Beers & Ciders": {
+    items: [
+      ["Tusker Lager", 300], ["Tusker Lite", 300], ["Tusker Malt", 300], ["Tusker Cider", 350], ["Tusker Ndimu", 300],
+      ["White Cap", 300], ["White Cap Crisp", 350],
+      ["Pilsner", 300], ["Pilsner Mfalme", 350], ["Pilsner Can", 350],
+      ["Balozi 500ml", 300], ["Summit Lager", 250], ["Summit Malt", 250],
+      ["Heineken", 400], ["Heineken Zero", 400], ["Heineken Can", 450],
+      ["Guinness", 300], ["Guinness Smooth", 250],
+      ["Kingfisher", 350], ["Corona", 550], ["Desperado", 500],
+      ["Savannah", 400], ["Savannah Lemon", 450], ["Savannah Zero", 400],
+      ["Hunters Dry 375ml", 350], ["Hunters Gold 375ml", 350],
+      ["Smirnoff Ice", 300], ["Smirnoff Ice Pineapple", 300], ["Smirnoff Ice Raspberry Can", 300],
+      ["Snap", 300], ["Snap Cider", 350], ["K O", 350],
+      ["Windhoek Lager", 300], ["Windhoek Draught", 300],
+      ["Redbull Can", 350], ["Monster Energy Can", 350],
+      ["Gordons Pink Can 330ml", 350], ["Gordons Tonic Blue Can 330ml", 350],
+      ["Black Ice Can", 300], ["Manyatta 330ml Can", 400],
+      ["Tusker Beer Bucket", 1000], ["Balozi Beer Bucket", 1000], ["Pilsner Beer Bucket", 1000],
+      ["Tusker Lite Beer Bucket", 1000], ["Tusker Malt Beer Bucket", 1000], ["Tusker Ndimu Beer Bucket", 1000],
+      ["Smirnoff Ice Beer Bucket", 1000], ["White Cap Beer Bucket 5", 1250], ["Summit Malt 5 Beer", 1000], ["Summit Lager 5 Beer", 1000],
+    ]
+  },
+  "🍹 Cocktails": {
+    items: [
+      ["Pink Lady", 450], ["Derby Iced Tea", 500], ["Tequila Sunrise", 550],
+      ["Whisky Sour", 500], ["Sex on the Beach", 500], ["B52", 250],
+      ["Mojito", 500], ["Classic Mojito", 500], ["Margarita", 650], ["Long Island", 800],
+      ["Cosmopolitan", 500], ["Old Fashioned", 650], ["Daiquiri", 500],
+      ["Kamikaze", 500], ["Between the Sheet", 500], ["Brandy Cooler", 500],
+      ["Adios Motherfucker", 800], ["Mexican Special", 700], ["Organism", 500], ["Orgasm", 500],
+      ["Cucumber", 400], ["Colins", 400], ["Black Russian", 450],
+    ]
+  },
+  "🧃 Mocktails & Soft Drinks": {
+    items: [
+      ["Shirley Temple", 300], ["Hurricane", 300], ["Pineapple Cobbler", 300],
+      ["Cinderella Mocktail", 300], ["Cranberry Citrus", 300], ["Cherry Cola", 300],
+      ["Cosmopolitan Mocktail", 300], ["Blue Lagoon", 400], ["Pinora", 300], ["Mocktail", 250],
+      ["Dawa", 200], ["Cold Dawa", 450], ["Lemonade Drink", 100],
+      ["Delmonte", 400], ["Minute Maid 1L", 350],
+      ["Coke", 100], ["Sprite", 100], ["Fanta", 100], ["Krest", 100], ["Stoney", 100], ["Coke Zero", 150],
+      ["Schweppes Novida", 100], ["Schweppes Soda Water", 100], ["Schweppes Ginger Ale", 100], ["Schweppes Tonic", 100],
+      ["Sparkling Water", 250], ["Soda Water Take Away", 150],
+      ["Keringet 1L", 200], ["Highlands 1L", 200], ["Highlands 500ml", 100],
+      ["Lime 700ml", 250], ["Lime Cordial 1.5L", 350],
+      ["Redbull", 350], ["Coke Can 330ml", 150], ["Fanta Can 330ml", 150], ["Sprite Can 330ml", 150],
+    ]
+  },
+  "☕ Coffee & Tea": {
+    items: [
+      ["House Coffee Single", 200], ["House Coffee Double", 250], ["House Coffee Triple", 300],
+      ["Black Coffee", 100], ["Americano Single", 250], ["Americano Double", 300], ["Americano Triple", 350],
+      ["Espresso Single", 200], ["Espresso Double", 250], ["Espresso Triple", 300],
+      ["Cappuccino Single", 300], ["Cappuccino Double", 350], ["Cappuccino Triple", 400],
+      ["Caffe Latte Single", 300], ["Caffe Latte Double", 350], ["Caffe Latte Triple", 400],
+      ["Macchiato Single", 250], ["Macchiato Double", 300], ["Macchiato Triple", 310],
+      ["Caramel Macchiato Single", 350], ["Caramel Macchiato Double", 450], ["Caramel Macchiato Triple", 460],
+      ["Malindi Macchiato Single", 210], ["Malindi Macchiato Double", 420], ["Malindi Macchiato Triple", 460],
+      ["Mocha Single", 300], ["Mocha Double", 450], ["Mocha Triple", 500],
+      ["Peppermint Mocha Single", 350], ["Peppermint Mocha Double", 400], ["Peppermint Mocha Triple", 450],
+      ["Vanilla Latte Single", 300], ["Vanilla Latte Double", 400], ["Vanilla Latte Triple", 450],
+      ["Caramel Latte Single", 300], ["Caramel Latte Double", 400],
+      ["Strawberry Latte Single", 300], ["Strawberry Latte Double", 400],
+      ["Hazelnut Latte", 300],
+      ["Iced Coffee", 300], ["Iced Latte / Vanilla Latte", 400], ["Iced Mocha", 420],
+      ["Iced Malindi Macchiato", 420], ["Iced Caramel Macchiato", 420], ["Iced Black Coffee", 300],
+      ["Affogato", 250],
+      ["African Tea", 150], ["Masala Tea Single", 200], ["Masala Tea Double", 250], ["Masala Tea Triple", 300],
+      ["Malindi Chai Latte Single", 300], ["Malindi Chai Latte Double", 380], ["Malindi Chai Latte Triple", 400],
+      ["Green / Herbal Tea Single", 200], ["Green / Herbal Tea Double", 250], ["Green / Herbal Tea Triple", 300],
+      ["Iced Tea", 300], ["Iced Arnold Palmer", 350], ["Iced Tea with Fresh Juice", 380],
+      ["Tea Pot", 350], ["Green Tea Pot", 350], ["Herbal Tea Pot", 350],
+      ["Hot Chocolate", 100], ["Hot Milo", 150], ["Milo Sachet", 50],
+      ["White Coffee", 150], ["Flavoured Coffee", 200],
+      ["Cafe Mocha", 200], ["Lemon Coffee", 200], ["Cinnamon Coffee", 200], ["Ginger Coffee", 200], ["Masala Coffee", 200],
+      ["Speciality Coffee", 300], ["Irish Coffee", 250],
+      ["Cardamom Tea", 200], ["Cinnamon Tea", 200], ["Ginger Tea", 200], ["Green Tea", 100], ["Hibiscus Tea", 150],
+      ["Lemon Tea", 200], ["Mint Tea", 150], ["Plain Milk", 150], ["Special Tea", 200], ["White Tea", 150],
+      ["Honey - 30ml", 50], ["Lemon Water", 50], ["Hot Water Lemon", 50],
+    ]
+  },
+  "🥤 Milkshakes & Smoothies": {
+    items: [
+      ["Strawberry Shake Small", 250], ["Strawberry Shake Large", 450],
+      ["Vanilla Shake Small", 250], ["Vanilla Shake Large", 450],
+      ["Rich Chocolate Shake Small", 250], ["Rich Chocolate Shake Large", 450],
+      ["Napolitan Shake Small", 250], ["Napolitan Shake Large", 450],
+      ["Blueberry Shake Small", 250], ["Blueberry Shake Large", 450],
+      ["Derby Special Small", 250], ["Derby Special Large", 450],
+      ["Oreo Milkshake Small", 300], ["Oreo Milkshake Large", 450],
+      ["Vanilla Milkshake", 250], ["Chocolate Milkshake", 250],
+      ["Mint Shake", 250], ["Mint Shake Large", 450],
+      ["Mango Shake", 250],
+      ["Pistachio Shake Small", 250], ["Pistachio Shake Large", 450],
+      ["Van/Mango/Straw Shake Small", 250], ["Van/Mango/Straw Shake Large", 450],
+      ["Caramel Shake Small", 300], ["Caramel Shake Large", 450],
+      ["Fudge Shake Small", 300], ["Fudge Shake Large", 450],
+      ["Espresso Shake Small", 300], ["Espresso Shake Large", 450],
+      ["Van-Straw Shake", 250], ["Hawaii Shake", 250],
+      ["Fruit Smoothie", 300], ["Strawberry Smoothie", 350], ["Vanilla Smoothie", 350],
+      ["Mango Pine Punch", 400],
+      ["Fruit Juice", 200], ["Fruit Cocktail Juice", 250], ["Fruit Cocktail Smoothie", 300],
+      ["Mango Juice", 200], ["Pineapple Juice", 200], ["Tropical Juice", 300],
+      ["Passion Juice", 300],
+    ]
+  },
+  "🍳 Breakfast": {
+    items: [
+      ["Breakfast 1", 600], ["Breakfast 2", 800], ["Classic Breakfast", 800], ["Full Breakfast", 1500],
+      ["Fried Eggs", 150], ["Scrambled Eggs", 200], ["Boiled Eggs", 150], ["Spanish Omelette", 200],
+      ["Kienyeji Fried Eggs", 200], ["Special Fried Eggs", 250], ["Eggs Special", 250], ["Eggs ACC", 150],
+      ["Bacon", 300], ["Special Bacon", 350], ["Sausage", 100], ["Sausage Pair", 200], ["Choma Sausage", 150],
+      ["French Toast", 250], ["Pancake", 100], ["Toast", 50], ["Toast Bread", 100], ["Bread Slices", 50],
+      ["Mandazi", 100], ["Samosa Pair", 150], ["Kebab", 200], ["Bhajia", 350],
+      ["Marrow Bajiah", 300], ["Shawarma", 300], ["Sausage Roll", 100],
+      ["Fruit Cut", 200], ["Fruit Salad", 350],
+      ["Baked Beans", 100],
+    ]
+  },
+  "🍔 Burgers & Sandwiches": {
+    items: [
+      ["Plain Burger", 550], ["Cheese & Tomato Burger", 500], ["Chicken Burger", 700],
+      ["Traditional Beef Burger", 600], ["Double Cheese Burger", 1250],
+      ["Beef Burger + Cocktail", 1000],
+      ["Chicken Sandwich", 550], ["Ham & Cheese Sandwich", 500], ["Vegetable Sandwich", 300],
+      ["Hot Dog", 300],
+    ]
+  },
+  "🍕 Pizza": {
+    items: [
+      ["Margherita Small", 750], ["Margherita Medium", 1200], ["Margherita Large", 1500],
+      ["Hawaiian Small", 750], ["Hawaiian Medium", 1200], ["Hawaiian Large", 1500],
+      ["Chicken Mushroom Small", 750], ["Chicken Mushroom Medium", 1200], ["Chicken Mushroom Large", 1500],
+      ["Barbecue Small", 750], ["Barbecue Medium", 1200], ["Barbecue Large", 1500],
+      ["Chicken Periperi Small", 750], ["Chicken Periperi Medium", 1200], ["Chicken Periperi Large", 1500],
+      ["Meat Deluxe Small", 750], ["Meat Deluxe Medium", 1200], ["Meat Deluxe Large", 1500],
+      ["Mini Pizza", 250], ["Small Periperi Pizza", 800], ["Pizza - Cheese", 1500],
+      ["Chicken & Bacon Pizza Large", 1700],
+    ]
+  },
+  "🍽 Main Courses": {
+    items: [
+      ["Beef Dry Fry 1kg", 1800], ["Beef Wet Fry 1kg", 1800], ["Beef Wet Fry ¼", 600], ["Beef Fry ½kg", 1000], ["Beef Fry 1kg", 1800],
+      ["Beef Stew", 750], ["Beef Stew ½kg", 1100], ["Beef Stew 1kg", 2200], ["Beef Curry", 700], ["Beef Goulash", 1000], ["Beef Goulash 1kg", 1900],
+      ["Beef Steak ½kg", 1500], ["Grilled Beef Steak ½kg", 1200], ["Grilled Beef Steak 1kg", 2200],
+      ["Beef Biryani", 800], ["Beef Tumbukiza ½kg", 1500], ["Beef Tumbukiza ¾kg", 1800], ["Beef Tumbukiza 1kg", 2200],
+      ["Baked Beef 1kg", 2400], ["Beef BBQ ½kg", 1000], ["Special Beef Fry 1kg", 2100],
+      ["Mutton Stir Fry", 750], ["Mutton Curry", 700], ["Mutton ½kg", 1100], ["Mutton ¾kg", 1600], ["Mutton 1kg", 2000],
+      ["Mutton Wet Fry", 1100], ["Mutton Dry Fry 1kg", 2000], ["Mutton Tumbukiza ½kg", 1500], ["Mutton Tumbukiza ¾kg", 1800], ["Mutton Tumbukiza 1kg", 2200],
+      ["Mutton Biriani", 700], ["Mutton Stew", 1000], ["Mutton Stew ½kg", 1100], ["Mutton Stew 1kg", 2200], ["Oven Grilled Mutton 1kg", 2000],
+      ["Grilled Mutton ½kg", 1300], ["Mutton ¼kg", 600], ["Fried Mutton Wet Fry", 550],
+      ["Pork Chops", 700], ["Pork Ribs", 700], ["Pork Spare Ribs", 700], ["Pork Ribs 1kg", 1800],
+      ["Honey Glazed Pork", 800], ["Honey Mastered Lamb Chops", 800],
+      ["Fried Pork ½kg", 800], ["Fried Pork 1kg", 1600],
+      ["Pork BBQ 1kg", 2000], ["Pork BBQ ½kg", 1300], ["Pork Choma ½kg", 1000], ["Pork Choma 1kg", 1800],
+      ["Pork Stir Fry ¼", 700], ["Pork Stir Fry ½kg", 1000], ["Pork Stir Fry 1kg", 2000],
+      ["Braised Pork ¼kg", 650], ["Pork Fry ¾kg", 1500], ["Derby Pork Fry", 650],
+      ["Pasta & Meat Balls", 900], ["Bolognese", 600], ["Spaghetti Bolognese", 600], ["Spaghetti Arrabiata", 600],
+      ["Macaroni Primavera", 450], ["Spaghetti", 300],
+    ]
+  },
+  "🐔 Chicken": {
+    items: [
+      ["Kuku Broiler Full", 2000], ["Kuku Broiler Half", 1000], ["Kuku Broiler ¾", 1600], ["Kuku Broiler Quarter", 650],
+      ["Grilled Chicken Broiler ½", 1000], ["Broiler Choma ¼", 650], ["Broiler Choma ½", 1000], ["Broiler Choma ¾", 1600], ["Broiler Choma Full", 2000],
+      ["Full Broiler BBQ", 2000], ["Chicken BBQ ½", 1000], ["Chicken BBQ ¾", 1500],
+      ["Oven Grilled Chicken", 550], ["Grilled Chicken Portion", 800], ["Grilled Chicken Breast", 650],
+      ["Chicken Lollipop", 600], ["Chicken Wings", 600], ["Chicken Drumstick", 700], ["Chicken Drum Stick 2 Pairs", 700],
+      ["Chicken Nuggets", 700], ["Chicken Merry Land", 700], ["Creamy Chicken", 650],
+      ["Chicken Curry ¼", 700], ["Chicken Curry ½kg", 1200], ["Stir Fried Chicken", 750],
+      ["Chicken Tikka", 650], ["Teriyaki Chicken", 650], ["Chicken Teriaki", 700],
+      ["Stirfried Chicken", 600], ["¼ Boneless Chicken", 750],
+      ["Kuku Kienyeji Full", 2500], ["Kuku Kienyeji Half", 1300], ["Kuku Kienyeji ¾", 2000], ["Kuku Kienyeji Quarter", 750],
+      ["Home Grown Kienyeji", 3000], ["Kuku Kienyeji Full Dry Fry", 2500],
+      ["Grilled Kienyeji Chicken ½", 1300], ["Grilled Chicken Kienyeji Full", 2500],
+      ["Chicken Stew Kienyeji Full", 2800], ["Kuku Tumbukiza Full", 3000], ["Kuku Tumbukiza ½kg", 1500], ["Kuku Tumbukiza ¼kg", 1000],
+      ["Kuku Broiler Stew Portions", 700], ["Chicken Pilau Portion", 800], ["Chicken Pilau", 800],
+      ["Fried Chicken (Wet or Dry)", 550], ["Chicken Biryani", 800], ["Flame Grilled Chicken", 1100],
+    ]
+  },
+  "🐟 Fish": {
+    items: [
+      ["Fish", 550], ["Fish Fingers", 600], ["Pan Fried Fish", 800], ["Fish Full (Dry)", 750], ["Fish Full (Wet)", 800],
+      ["Bread Crumbed Fillets", 600], ["Grilled Fish Fillet", 700],
+      ["Coconut Fish", 850], ["Fish Salad", 500], ["Chicken Salad", 650],
+    ]
+  },
+  "🥗 Sides & Veggies": {
+    items: [
+      ["Chips", 250], ["Masala Fries", 350], ["Garlic Butter Chips", 300],
+      ["Peri Peri Chips", 400], ["Poison Chips", 400], ["Spicy Chips", 350],
+      ["Roasted Potatoes", 300], ["Mashed Potato", 300],
+      ["Rice Plain", 150], ["Rice Special", 450], ["Stir Fried Rice", 300], ["Pilau Special", 700], ["Pilau Veg", 250],
+      ["Ugali", 150], ["Brown Ugali", 200], ["Chapati ACC", 150], ["White Chapati", 150], ["Brown Chapati", 200],
+      ["Ugali ACC", 150], ["Rice ACC", 150], ["Chips ACC", 0],
+      ["Cabbage", 150], ["Spinach", 150], ["Managu", 150], ["Matoke", 200], ["Mukimo", 200],
+      ["Mixed Vegetable", 250], ["Stir Fried Vegetables", 300], ["Vegetable Salad", 300],
+      ["Kachumbari", 100], ["Salad", 100],
+      ["Githeri Special", 250], ["Githeri Minji", 200], ["Githeri Beef", 550],
+      ["Minji Plain", 200], ["Guacamole", 200],
+      ["Baked Beans", 100], ["Sautee", 300], ["Sauteed Veg", 350], ["Vegetable Curry", 500],
+      ["Deep Fried Nduma", 200], ["Boiled Nduma", 150], ["Ngwachi", 150], ["Roasted Ndizi", 300],
+      ["Egg Curry", 500], ["Mboga Kienyeji", 200],
+      ["Beef Stew / Chips", 1000], ["Rice Veg", 250], ["Matoke Beef", 600], ["Beef Matoke 1kg", 1800],
+      ["Mushroom Soup", 350], ["Vegetable Soup", 300], ["Chicken Soup", 100],
+    ]
+  },
+  "🐐 Choma (Open Kitchen)": {
+    items: [
+      ["Mbuzi Choma ½kg", 1000], ["Mbuzi Choma ¾kg", 1500], ["Mbuzi Choma 1kg", 2000],
+      ["Full Mbuzi", 25000], ["Full Kichwa Mbuzi", 500], ["Half Kichwa Mbuzi", 250], ["Derby Mbuzi", 23000],
+      ["Mbuzi Bahati", 2500], ["Mbuzi Discounted", 23000],
+      ["Beef Choma ½kg", 1100], ["Beef Choma ¾kg", 1500], ["Beef Choma 1kg", 1800],
+      ["Kuku Bahati ½", 1500], ["Kuku Bahati Full", 3000], ["Kuku Kienyeji Choma", 2500],
+      ["Kienyeji Choma ½kg", 1300], ["Flaming Chicken Kienyeji", 2800],
+      ["Mshikaki", 150], ["Mutura", 100], ["Smokie", 100], ["Smocha", 250],
+      ["Matumbo Half", 450], ["Matumbo Full", 900], ["Matumbo ¾", 700],
+      ["Liver ¼kg", 400], ["Liver ½kg", 650], ["Liver 1kg", 1300],
+      ["Uji Power", 300], ["Mini Bites", 50], ["Itaha Mukimo", 200],
+      ["Beef Tumbukiza", 2200], ["Beef Tumbukiza ½kg", 1500], ["Beef Tumbukiza ¾kg", 1800], ["Mutton Tumbukiza 1kg", 2200],
+      ["Kuku Tumbukiza", 3000], ["Kuku Kienyeji Full (Open Kit)", 2500],
+      ["Steak 1kg", 2300],
+    ]
+  },
+  "🎂 Cakes & Pastries": {
+    items: [
+      ["Birthday Cake 1kg Vanilla", 1500], ["Birthday Cake 500g", 1000],
+      ["Special Birthday Cake 1kg", 2000], ["Special Birthday Cake 1.5kg", 2700],
+      ["Vanilla Cake 1kg", 1800], ["Vanilla Cake 1.5kg", 2200],
+      ["Black Forest Cake", 1300], ["Velvet Cake", 1500], ["Passion & Vanilla Cake", 2100],
+      ["Vanilla & Blueberry Birthday Cake", 2200],
+      ["Vanilla Cake Slice", 200], ["Red Velvet Cake Slice", 200], ["Black Forest Slice", 150],
+      ["Lemon Cake", 150], ["Fruit Cake", 200], ["White Forest", 200],
+      ["Passion Cake Slice", 200], ["Strawberry Cake", 200], ["Blueberry Cake", 200],
+      ["Almond Cake", 100], ["Apple Cake", 100], ["Banana Bread", 100],
+      ["Marble Cake Slice", 150], ["Swiss Roll", 100], ["Orange Cake Slice", 200],
+      ["Carrot Cake Slice", 100],
+      ["Croissants", 100], ["Tea Scones", 50], ["Cup Cakes", 50], ["Cheese Pie", 80],
+      ["Jam Pie", 80], ["Cinnamon Roll", 50], ["Doughnut", 50],
+      ["Choco Vannies Cookies", 80], ["Cookies", 50], ["Meat Pie", 100], ["Chicken Pie", 100],
+      ["Pastry Fritters", 50], ["Brazilian Doughnuts", 50], ["Apple Pie", 25],
+      ["Raspberry Buns", 50], ["Coconut Buns", 50], ["Pizza Pie", 150], ["Pineapple Pie", 50],
+      ["Take Away Cookies Small Pack", 150], ["Take Away Cookies Big Pack", 200],
+      ["Ice Cream", 200], ["Vanilla Ice Cream", 200], ["Large Ice Cream", 450],
+      ["Chocolate Ice Cream Small", 100], ["Chocolate Ice Cream Large", 150],
+      ["Strawberry Ice Cream Small", 100], ["Strawberry Ice Cream Large", 150],
+      ["Vanilla Strawberry Ice Cream Small", 100], ["Vanilla Strawberry Ice Cream Large", 200],
+      ["Ice Cream Cone", 50],
+    ]
+  },
+  "🌟 Platters & Specials": {
+    items: [
+      ["5 Pax Sinia Platter", 5000], ["3 Pax Sinia Platter", 3000], ["2 Pax Sinia Platter", 2000],
+      ["1 Pax Platter", 1500], ["Resident Platter 1 Pax", 1250], ["Special Platter", 3500],
+      ["Buffet Lunch", 900], ["Special Buffet", 800], ["Buffet 2", 1400], ["Buffet 3", 1500],
+      ["Buffet", 1900], ["Group Buffet", 1900],
+      ["Function per Plate", 1500], ["Valentine Buffet", 1200],
+      ["Single Pax Valentine", 1400], ["Couple Pax Valentine", 2200],
+    ]
+  },
+  "👶 Kids Menu": {
+    items: [
+      ["Kids Chicken Lollipop", 250], ["Kids Fish Fingers", 200], ["Kids Chips", 100],
+      ["Kids Smokie", 100], ["Kids Samosa", 100], ["Kids Cake Slice", 100], ["Kids Cup Cake", 50],
+      ["Kids Choco Tea Scone", 80], ["Kids Cinnamon Roll", 50], ["Kids Highlands Water 500ml", 100],
+      ["Popcorn Bowl", 500],
+    ]
+  }
+};
+
+function formatPrice(p) {
+  if (!p || p === 0) return '';
+  return `<span class="currency">KES</span>${p.toLocaleString()}`;
+}
+
+function buildMenu() {
+  const nav = document.getElementById('nav-bar');
+  const content = document.getElementById('menu-content');
+  const cats = Object.keys(MENU);
+
+  cats.forEach((cat, i) => {
+    const id = 'cat-' + i;
+    // Nav button
+    const btn = document.createElement('button');
+    btn.className = 'nav-btn' + (i === 0 ? ' active' : '');
+    btn.textContent = cat.replace(/^[^\s]+\s/, '');
+    btn.onclick = () => {
+      document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+    nav.appendChild(btn);
+
+    // Section
+    const icon = cat.match(/^(\S+)/)?.[1] || '';
+    const name = cat.replace(/^\S+\s/, '');
+    const sec = document.createElement('section');
+    sec.className = 'section';
+    sec.id = id;
+    sec.innerHTML = `
+      <div class="section-header">
+        <div class="section-label">Menu</div>
+        <div class="section-title"><span class="section-icon">${icon}</span>${name}</div>
+      </div>
+      <div class="items-grid" id="grid-${i}"></div>
+    `;
+    content.appendChild(sec);
+
+    const grid = sec.querySelector(`#grid-${i}`);
+    const items = MENU[cat].items;
+    items.forEach(([name, price]) => {
+      if (!price && price !== 0) return;
+      if (price === 0) return;
+      const card = document.createElement('div');
+      card.className = 'item-card';
+      card.innerHTML = `
+        <div class="item-name">${name}</div>
+        <div class="item-price">${formatPrice(price)}</div>
+      `;
+      grid.appendChild(card);
+    });
+  });
+
+  // Active nav on scroll
+  const sections = document.querySelectorAll('section.section');
+  const navBtns = document.querySelectorAll('.nav-btn');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const idx = [...sections].indexOf(e.target);
+        navBtns.forEach((b, i) => b.classList.toggle('active', i === idx));
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  sections.forEach(s => observer.observe(s));
+}
+
+// ── QR CODE ──
+let qrInstance = null;
+function generateQR() {
+  const url = document.getElementById('qr-url').value.trim();
+  if (!url) { alert('Please enter a URL first.'); return; }
+  const box = document.getElementById('qr-box');
+  box.innerHTML = '';
+  qrInstance = new QRCode(box, {
+    text: url,
+    width: 200, height: 200,
+    colorDark: '#0c0b09',
+    colorLight: '#f0ece0',
+    correctLevel: QRCode.CorrectLevel.H
+  });
+  document.getElementById('dl-btn').style.display = 'inline-block';
+}
+
+function downloadQR() {
+  const canvas = document.querySelector('#qr-box canvas');
+  if (!canvas) { alert('Generate a QR code first.'); return; }
+  const link = document.createElement('a');
+  link.download = 'derby-place-qr.png';
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+}
+
+buildMenu();
+</script>
+</body>
+</html>
